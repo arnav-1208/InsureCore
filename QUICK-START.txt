@@ -1,0 +1,34 @@
+INSURECORE — QUICK START
+========================
+
+You received two separate ZIP files:
+1. InsureCore-Frontend.zip
+2. InsureCore-Backend.zip
+
+STEP 1 — BACKEND
+- Extract InsureCore-Backend.zip.
+- Open the extracted backend folder in PowerShell.
+- Run: docker compose up --build -d
+- Run: docker compose exec api node src/seed.js
+
+STEP 2 — FRONTEND
+- Extract InsureCore-Frontend.zip.
+- Open the frontend folder in PowerShell.
+- Run: Copy-Item .env.example .env.local
+- Run: npm install
+- Run: npm run dev
+- Open: http://localhost:3000
+
+DEMO ADMIN LOGIN
+Email: admin@insurecore.demo
+Password: Demo@123
+
+Other staff emails:
+agent@insurecore.demo
+underwriter@insurecore.demo
+claims_officer@insurecore.demo
+finance_officer@insurecore.demo
+Password for all: Demo@123
+
+Signup is enabled. New signups receive the policyholder role by design.
+The project uses synthetic demo records only. See each ZIP's README for details.

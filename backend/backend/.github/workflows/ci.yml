@@ -1,0 +1,19 @@
+name: InsureCore CI
+on: [push, pull_request]
+jobs:
+  api-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: cd api && npm install
+      - run: cd api && node --check src/server.js
+  analytics-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: cd analytics && pip install -r requirements.txt
+      - run: cd analytics && pytest -q app

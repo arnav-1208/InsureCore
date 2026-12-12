@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
+test('API source includes authentication and core insurance modules',()=>{const s=fs.readFileSync('src/server.js','utf8');for(const route of ['/api/auth/signup','/api/auth/login','/api/policies','/api/quotes','/api/claims','/api/analytics/summary'])assert.ok(s.includes(route),`missing ${route}`)});
